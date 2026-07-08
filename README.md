@@ -1,15 +1,15 @@
 # S&P 500 Stock Market Volatility & Risk Analysis
 
 **Author:** Ishika Pancholi
-**Tools:** Python, pandas, NumPy, Matplotlib, Seaborn
+**Tools:** Python, pandas, NumPy, Matplotlib, Seaborn, SciPy
 **Domain:** Financial Analytics, Quantitative Risk
-**Dataset:** Geometric Brownian Motion (GBM) simulation calibrated to real S&P 500 parameters
+**Dataset:** Geometric Brownian Motion (GBM) simulation calibrated to real S&P 500 parameters (2019–2024)
 
 ## Overview
 
-This project builds a full risk analysis pipeline across 10 major S&P 500 stocks from 2019 to 2024, using the same metrics risk analysts and portfolio managers rely on to evaluate risk-adjusted returns, downside risk, and correlation between holdings.
+A risk analysis pipeline across 10 major S&P 500 stocks, calculating the metrics used to evaluate risk-adjusted returns, downside risk, and portfolio diversification: Sharpe ratio, max drawdown, beta, rolling volatility, and cross-stock correlation.
 
-The goal was to go beyond simple price charts and answer the question every portfolio manager actually asks: am I being compensated enough for the risk I'm taking?
+Data is GBM-simulated using parameters calibrated to real historical stock behavior (see "How to Run" for swapping in live data via yfinance).
 
 ## Stocks Analyzed
 
@@ -40,69 +40,10 @@ The goal was to go beyond simple price charts and answer the question every port
 
 ## Key Findings
 
-- MSFT had the best risk-adjusted return, with a Sharpe Ratio of 1.80 — high return relative to controlled volatility.
-- TSLA was the most volatile stock at 64.4% annualized volatility, nearly 3x the market average.
-- META suffered the worst drawdown at -70.1% peak-to-trough, a reminder of how sharp the downside can be for high-volatility tech names.
-- JNJ was the most defensive stock in the set at just 13.4% volatility, suited for capital preservation.
-- The correlation matrix shows tech stocks move together, meaning a portfolio concentrated in tech is less diversified than it looks on paper.
+- MSFT: best risk-adjusted return, Sharpe ratio of 1.80.
+- TSLA: most volatile stock, 64.4% annualized volatility — nearly 3x the market average.
+- META: worst drawdown, -70.1% peak-to-trough.
+- JNJ: most defensive stock, 13.4% volatility.
+- Correlation matrix shows tech stocks moving together — a portfolio concentrated in tech is less diversified than it looks.
 
 ## Project Structure
-
-```
-stock-risk-analysis/
-│
-├── stock_risk_analysis.py    ← Main pipeline (data → metrics → charts)
-├── stock_prices.csv          ← Simulated daily price data (1,305 rows × 10 stocks)
-├── daily_returns.csv         ← Calculated daily returns
-├── risk_metrics.csv          ← Full risk metrics summary table
-├── risk_dashboard.png        ← 5-panel risk dashboard
-├── rolling_volatility.png    ← 30-day rolling volatility chart
-└── README.md
-```
-
-## How to Run
-
-```bash
-# 1. Clone the repository
-git clone https://github.com/ishikap1510/stock-risk-analysis.git
-cd stock-risk-analysis
-
-# 2. Install dependencies
-pip install pandas numpy matplotlib seaborn scipy
-
-# 3. Run the pipeline
-python3 stock_risk_analysis.py
-```
-
-To use live data instead of simulated data, replace the data generation block with:
-
-```python
-import yfinance as yf
-tickers = ['AAPL','MSFT','GOOGL','AMZN','META','JPM','BAC','JNJ','XOM','TSLA']
-df = yf.download(tickers, start='2019-01-01', end='2024-01-01')['Close']
-```
-
-## Visualizations
-
-### Risk Dashboard
-![Risk Dashboard](risk_dashboard.png)
-
-### 30-Day Rolling Volatility
-![Rolling Volatility](rolling_volatility.png)
-
-## What I Learned
-
-- How to build a full ETL pipeline on financial time series data.
-- How the Sharpe Ratio and Max Drawdown are calculated and interpreted in real portfolio contexts.
-- How correlation analysis informs diversification decisions.
-- Why volatility clustering matters — the COVID-19 crash spike shows up clearly in the rolling volatility chart.
-- How to communicate financial risk visually to non-technical stakeholders.
-
-## Connect
-
-LinkedIn: [linkedin.com/in/ishika-pancholi](https://linkedin.com/in/ishika-pancholi)
-GitHub: [github.com/ishikap1510](https://github.com/ishikap1510)
-
----
-
-This project uses simulated data generated via Geometric Brownian Motion, with parameters calibrated to real historical S&P 500 stock characteristics. It's intended for educational and portfolio demonstration purposes only, not financial advice.
